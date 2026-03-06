@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Small Mission</title>
+
+<style>
+body {
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(35deg,#b60fee, #ffbebe);
+    color: #ffffff;
+}
+
+/* Main content box */
+#main-content {
+    text-align: center;
+    transition: opacity 0.8s ease;
+    max-width: 40%;
+    padding: 2em;
+    margin: auto;
+    background: linear-gradient(180deg , #9736f8, #f204fa8f);
+    border-radius: 12%;
+    box-shadow: 0 0 30px rgba(200,100,255,0.4);
+    backdrop-filter: blur(8px);
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#accept {
+    background: #b266ff;
+    color: white;
+}
+
+#reject {
+    background: #ff0000;
+    color: white;
+}
+.reject:hover {
+    background: #ff0000;
+    transform: scale(1.05);
+}
+
+.accept:hover {
+    background: #ff00ff;
+    transform: scale(2);
+}
+/* Poetry Screen */
+#poetry-screen {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #2e003e, #6a0dad);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Poetry box */
+.poetry-box {
+    background: rgba(180, 8, 196, 0.507);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 600px;
+    box-shadow: 0 0 30px rgba(200,100,255,0.4);
+}
+
+/* Floating sushi */
+.sushi {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.12;
+    animation: float 12s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+<div id="main-content">
+    <h1>A Small Mission For You 🎮</h1>
+    <style>
+        h1 {
+            font-size: 2rem;
+        }
+
+        #main-content p {
+            font-size: 1rem;
+        }
+
+    </style>
+    <p>
+        You somehow manage to make my day better<br>
+        without even trying.<br><br>
+        So I have one simple question…<br>
+        Will you stay by my side and keep building memories with me?
+    </p>
+
+    <section>
+        <div class="box">
+            <style>
+                .box {
+                    background: rgba(255,255,255,0.08);
+                    opacity: 0.9;
+
+                    .box:hover {
+                        opacity: 1;
+                    }
+
+                    backdrop-filter: blur(12px);
+                    padding: 40px;
+                    border-radius: 20px;
+                    text-align: center;
+                    max-width: 600px;
+                    box-shadow: 0 0 30px rgba(200,100,255,0.4);
+                }
+            </style>
+            <h2>💜 MESSAGE FROM HQ 💜</h2>
+            <p line-height:1.6;>
+                I know this is online.<br><br>
+                i dont want to write this long because you prob dont want to read so ill keep it small.<br><br>
+                And I dont have enough money or courage to buy something big for you right now and your smart enough to know why is that.. if u dont understand lmk silly<br><br>
+
+                But I had time.<br>
+                And effort.<br>
+                And skill.<br>
+                And I wanted to spend it on you.<br><br>
+
+                Your not just someone I game with.<br>
+                Your not just someone I talk or code with.<br><br>
+
+                Your the person who makes everything more fun,<br>
+                more interesting, and honestly..better.. maybe my life too.<br><br>
+                You might not know how i feel from deep inside that i have someone like you in my life just thinking about you makes my day.<br><br>
+                Dont forget that i care about you and ill always be here for you no matter the time or the situation<br><br>
+                judging? nah i dont judge people and there is no way i could judge you because i know how difficult life can get<br><br>
+
+                If life was a co-op campaign,<br>
+                I would choose you as my teammate every time.<br><br>
+
+                Happy Birthday , Ava💜 this is the least i can do for you silly [as of noww] even though you deserve a better gift!! 
+            </p>
+        </div>
+    </section>
+
+    <button id="accept" onclick="acceptMission()">Accept 💜</button>
+    <button id="rejectBtn" class="button" onclick="moveReject()"> Reject</button>
+    <script>
+        let moveCount = 0;
+
+        function moveReject() {
+            const rejectBtn = document.getElementById("rejectBtn");
+            moveCount++;
+
+            if (moveCount <= 1) {
+                rejectBtn.style.position = "absolute";
+                rejectBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+                rejectBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+                alert("The button faded away like my every problem when i met you!! Try and find the button.... Its maybe up there? or maybe somewhere in front of your eyes?")
+            } 
+
+            else if (moveCount <= 2) {
+                rejectBtn.style.position = "absolute";
+                rejectBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+                rejectBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+                alert("Sorrry for annoying youu but maybe a little more this time :DD");
+            }
+
+            else if (moveCount === 3) {
+                alert("⚠ System Warning: Rejection detected.\nAre you sure, Commander?");
+            } 
+
+            else {
+                rejectBtn.remove();
+                alert("You can reject the mission... [ofc no silly]\nBut I’ll always be here for you. Maybe Accept now silly?💜");
+                moveCount = 0;
+            }
+        }
+    </script>
+
+</div>
+<!-- POETRY SCREEN -->
+<div id="poetry-screen">
+
+    <!-- Floating Sushi -->
+    <div class="sushi" style="left:10%; animation-delay:0s;">🍣</div>
+    <div class="sushi" style="left:30%; animation-delay:3s;">🍣</div>
+    <div class="sushi" style="left:60%; animation-delay:6s;">🍣</div>
+    <div class="sushi" style="left:80%; animation-delay:9s;">🍣</div>
+
+    <div class="poetry-box">
+        <h3>For You 💜 a little poetry</h3>
+
+        <style>
+            h3 {
+                color: #7700ff;
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+        </style>
+        <p style="line-height:1.6;">
+            In a world full of noise and light,<br>
+            u became my calm in every possible night.<br><br>
+            Across the distance, across the sea,<br>
+            somehow ur smile and silliness still reaches me.<br><br>
+            If this is just the start of something new,<br>
+            Im really glad that it begins with u.
+            And i hope it ends wth u too.. because i cant imagine a life without u in it.<br><br>
+        </p>
+
+        <p1>if you dont understand by any chance im here sily</p1>
+        <style>
+            p, p1 {
+                font-size: 0.8rem;
+                color: #ffb6c1;
+            }
+        </style>
+
+        <h4>love you sillyyy</h4>
+        <style>
+            h4{
+                font-size: 1rem;
+                color: #ff69b4;
+            }
+        </style>
+    </div>
+</div>
+
+<script>
+function acceptMission() {
+    const main = document.getElementById("main-content");
+    const poetry = document.getElementById("poetry-screen");
+
+    main.style.opacity = "0";
+
+    setTimeout(() => {
+        main.style.display = "none";
+        poetry.style.display = "flex";
+    }, 800);
+}
+</script>
+
+<div style="position: fixed; bottom: 10px; width: 100%; text-align: center; font-size: 1rem; color: #ffffff;">
+    Made with 💜 by ME [ Here i am to make this more cool!! ]
+</body>
+</html>
